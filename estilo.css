@@ -8,7 +8,7 @@ body{margin:0;background:var(--fundo);color:var(--tinta);font:400 clamp(1.06rem,
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0;padding:0}
 h1,h2,h3,blockquote{font-family:Titulo,Georgia,serif;font-weight:400;text-wrap:balance;font-variant-numeric:lining-nums}
-h1{font-size:clamp(3.9rem,min(11.6vw,22svh),12.5rem);line-height:.9;letter-spacing:-.045em;max-width:5.1em}
+h1{font-size:clamp(3.9rem,min(11.6vw,19svh),12.5rem);line-height:.9;letter-spacing:-.045em;max-width:5.1em}
 h2{font-size:clamp(2.7rem,min(6.6vw,13svh),7rem);line-height:.97;letter-spacing:-.035em}
 a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
@@ -40,7 +40,10 @@ section{position:relative;color:var(--t);background:var(--f)}
 .capa .fala>p:not(.acoes),.futuro .fala>p:not(.acoes),footer,.turismo .fala>p{background:var(--fundo);box-shadow:0 0 1rem .7rem var(--fundo)}
 .capa{align-items:center}
 .capa .fala{max-width:62vw}
-.capa .fala>p{max-width:27em}
+.capa .fala>p:not(.acoes){max-width:min(27em,46vw)}.capa .acoes{align-items:center;max-width:none}
+.emblema{width:4rem;height:4rem;display:grid;place-items:center;color:#8c1230;background:var(--fundo);border-radius:50%;transition:background .25s,color .25s,rotate .35s cubic-bezier(.2,.7,.2,1)}
+.emblema:hover{background:#8c1230;color:#fff;rotate:-8deg}.emblema:active{scale:.95}
+.emblema svg{width:72%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.emblema .pt{stroke-width:4.6}
 .capa .retrato{position:absolute;right:calc(var(--lado) - 3vw);bottom:0;height:min(88svh,66vw);width:auto;max-width:none;-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}
 
 .raizes{grid-template-columns:1fr 1fr;gap:clamp(2rem,9vw,10rem)}
@@ -59,7 +62,7 @@ section{position:relative;color:var(--t);background:var(--f)}
 
 html:not(.js) .divida{height:auto}html:not(.js) .palco{position:static;height:auto}html:not(.js) .palco .fala{position:static;width:auto;min-height:100svh;background:var(--f)}html:not(.js) :is(.capa,.futuro,.turismo,.travessia) :is(p,footer){background:none!important;box-shadow:none!important}
 .cap{font-weight:700;margin:0 0 .7em!important}.futuro .cap{margin-inline:auto!important}
-.chamado .fala{max-width:62rem}.chamado .fala>p:not(.cap){max-width:36em}
+.chamado .fala{width:min(48vw,50rem)}.chamado h2{font-size:clamp(2.6rem,min(5.8vw,12svh),6.2rem)}html:not(.js) .desenho{display:none}
 .direito .fala{width:min(42vw,44rem)}.causa .fala{width:min(42vw,46rem);justify-self:end}
 .travessia{grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,7rem)}.travessia .alesp{height:min(74svh,52vw);width:auto;justify-self:center;clip-path:inset(0);opacity:1}
 .js .causa .porta{position:absolute;border:5px solid #8c1230;border-bottom:0;opacity:clamp(0,var(--v,1)*4 - 3,1);z-index:1}
@@ -95,9 +98,10 @@ footer{font-size:.9rem;margin-top:clamp(1.6rem,6svh,4rem)}
  :root{--topo:3.6rem}
  .marca{font-size:1.05rem}nav{gap:.8rem;font-size:.92rem}nav a[href="#chamado"],nav a[href="#provas"],nav a[href="#retorno"],nav a[href="#travessia"]{display:none}
  .cena{padding-bottom:1.4rem}
- .capa{align-items:start}.capa .fala{max-width:none}.capa .fala p:not(.acoes){font-size:1rem;margin-top:.8em;padding-right:.5rem}.capa .acoes{margin-top:1.2em;gap:.2rem;flex-wrap:nowrap}.capa .botao{font-size:.98rem;padding:.8em 1.15em;white-space:nowrap}.capa .botao.linha{padding-inline:.5em}
+ .capa{align-items:start}.capa .fala{max-width:none}.capa .fala p:not(.acoes){font-size:1rem;margin-top:.8em;padding-right:.5rem}.capa .acoes{margin-top:1rem;gap:.35rem}.emblema{width:2.8rem;height:2.8rem}.capa{grid-template-rows:auto minmax(13rem,1fr);row-gap:.9rem;padding-bottom:0}.capa .fala>p:not(.acoes){max-width:none}.capa .botao{font-size:.96rem;padding:.8em 1.05em;white-space:nowrap}.capa .botao.linha{padding-inline:.5em}
  h1{font-size:clamp(3.2rem,min(17.6vw,11svh),8rem)}
- .capa .retrato{height:auto;width:min(76vw,41svh);right:50%;translate:50% 0}
+ .capa .retrato{grid-area:2/1/3/2;position:relative;inset:auto;justify-self:center;width:100%;height:0;min-height:100%;object-fit:contain;object-position:50% 100%}
+ .chamado{align-items:start}.chamado .fala{width:auto;padding-top:clamp(.2rem,2svh,2rem)}
  .raizes{grid-template-columns:1fr;gap:clamp(3.6rem,11svh,6rem);align-content:center}.raizes .mar{width:min(52vw,28svh);margin-top:2.6rem}
  .linhas li{grid-template-columns:1fr;gap:.35rem}.linhas h3{font-size:1.75rem}
  .palco .fala{width:auto;justify-content:flex-start;padding-top:calc(var(--topo) + 1.6rem)}
@@ -107,7 +111,8 @@ footer{font-size:.9rem;margin-top:clamp(1.6rem,6svh,4rem)}
  .vida h2{font-size:clamp(2.2rem,10vw,4rem)}
  .cabeca,.bloco{grid-template-columns:1fr}.cabeca img{width:9rem}
 }
-@media (max-width:380px){nav{gap:.6rem;font-size:.84rem}.marca{font-size:.95rem}}
+@media (max-width:1000px) and (min-width:801px){.emblema{width:3rem;height:3rem}}
+@media (max-width:380px){.capa .botao{font-size:.9rem;padding-inline:.95em}.capa .acoes{gap:.15rem}.emblema{width:2.6rem;height:2.6rem}nav{gap:.6rem;font-size:.84rem}.marca{font-size:.95rem}}
 @media (max-height:700px) and (max-width:800px){.capa .retrato{width:28svh}.capa .fala p:not(.acoes){font-size:.94rem}}
 @media (prefers-reduced-motion:reduce){.pal>span{translate:0!important}*{transition:none!important}}
 @page{size:A4;margin:14mm 16mm}

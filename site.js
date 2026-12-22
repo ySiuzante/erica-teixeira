@@ -3,10 +3,10 @@
   const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), tela = $('#malha'), malha = window.Malha(tela), rola = window.Rolagem(calmo);
   // Um estado por parada: forma da malha, fio, espessura, nó e opacidade.
   const M = [
-    { forma: 'rede', linha: [255, 255, 255], g: 2, no: 3.4, cor: [205, 40, 125], a: .8 },
+    { forma: 'rede', linha: [255, 255, 255], g: 2, no: 3.4, cor: [205, 40, 125], a: .8, sinais: 1 },
     { forma: 'tarrafa', linha: [255, 255, 255], g: 1.1, no: 1.7, cor: [242, 198, 95], a: .75, pesos: 1 },
-    { forma: 'planilha', linha: [190, 168, 194], g: 1.2, no: 0, cor: [190, 168, 194], a: .55 },
-    { forma: 'rede', linha: [245, 139, 189], g: 1.4, no: 2.6, cor: [242, 198, 95], a: .3 },
+    { forma: 'caduceu', linha: [194, 36, 122], g: 1.3, no: 0, cor: [194, 36, 122], a: .95 },
+    { forma: 'rede', linha: [245, 139, 189], g: 1.4, no: 2.6, cor: [242, 198, 95], a: .3, sinais: 1 },
     { forma: 'planilha', linha: [150, 122, 145], g: 1, no: 0, cor: [216, 48, 74], a: .4, entra: 1 },
     { forma: 'planilha', linha: [255, 255, 255], g: 1, no: 0, cor: [255, 255, 255], a: .5, entra: 1, cai: 1 },
     { forma: 'atrio', linha: [245, 139, 189], g: 1.2, no: 0, cor: [245, 139, 189], a: .34 },
@@ -25,7 +25,8 @@
     paradas = els.map(e => { if (e.classList.contains('fala')) { const s = e.closest('section'), t = s.offsetTop + (e.classList.contains('depois') ? s.offsetHeight - H : 0); return [Math.round(t), Math.round(t)]; } return [Math.min(fim, e.offsetTop), Math.min(fim, Math.max(e.offsetTop, e.offsetTop + e.offsetHeight - H))]; });
     rola.definir(paradas); $$('main>section').forEach(s => { alvo[s.id] = s.offsetTop; });
     const f = $('.mar'), r = f.offsetWidth / 2, x = f.offsetLeft + r, y = f.offsetTop + r; malha.foto({ x, y, r: r + 5, fora: Math.min(r * 1.85, x - 14, W < 800 ? r * 1.6 : 9999) }); const pe = e => { const q = $(e), s = q.closest('section'); return q.getBoundingClientRect().bottom - s.getBoundingClientRect().top; }, cel = W < 800;
-    malha.horizonte(pe('.turismo .fala') + 34); for (const [n, e, esq] of [['balanca', '.direito .fala', .5], ['colunas', '.causa .fala', .04]]) { const y = cel ? pe(e) + 18 : H * .13; malha.area(n, { x: cel ? 18 : W * esq, y, w: cel ? W - 36 : W * (n === 'colunas' ? .42 : .45), h: Math.max(90, (cel ? H - 14 : H * .93) - y) }); }
+    malha.horizonte(pe('.turismo .fala') + 34); for (const [n, e, esq] of [['caduceu', '.chamado .fala', .52], ['balanca', '.direito .fala', .5], ['colunas', '.causa .fala', .04]]) { const y = cel ? pe(e) + 18 : H * .13; malha.area(n, { x: cel ? 18 : W * esq, y, w: cel ? W - 36 : W * (n === 'colunas' ? .42 : .45), h: Math.max(90, (cel ? H - 14 : H * .93) - y) }); }
+    const yc = cel ? Math.max(...$$('.palco .nota').map(n => n.offsetTop + n.offsetHeight)) + 16 : 0, wc = cel ? Math.min(W - 40, (H - yc - 14) * 1.5) : Math.min(W * .35, H * .62), hc = cel ? Math.min(wc * .95, H - yc - 14) : wc * 1.08; malha.area('calc', { x: cel ? (W - wc) / 2 : W * .95 - wc, y: cel ? H - 14 - hc : (H - hc) / 2 + 20, w: wc, h: hc });
     const al = $('.alesp'); malha.area('atrio', { x: al.offsetLeft + al.offsetWidth * .24, y: al.offsetTop + al.offsetHeight * .36 });
     const q = malha.templo(), porta = $('.porta'), lp = Math.min(q.w * .46, (q.base - q.y) * .78); porta.style.cssText += `;left:${q.cx - lp / 2}px;top:${q.base - lp * 680 / 580}px;width:${lp}px`;
   }
@@ -44,8 +45,8 @@
     els.forEach((e, i) => { const v = lim(1 - Math.abs(p - i) * 1.35).toFixed(3); if (e.dataset.v !== v) { e.dataset.v = v; e.style.setProperty('--v', v); } });
     rato.f += ((agora - rato.q < 900 && !calmo.matches ? 1 : 0) - rato.f) * .07;
     const dt2 = dt / 1000, puxa = calmo.matches ? 0 : Math.sin(t * .8) * .035 + (rato.f > .05 ? (rato.x / W - .72) * .5 * rato.f : 0); giro += ((puxa - ang) * 9 - giro * 1.5) * dt2; ang = calmo.matches ? 0 : lim(ang + giro * dt2, -.34, .34); if (f < .02 && a !== 7 && !calmo.matches) { ang = .32; giro = 0; } // chega desequilibrada e se acerta
-    malha.desenhar({ t, de: A.forma, para: B.forma, f, linha: cor(A.linha, B.linha, f), corNo: cor(A.cor, B.cor, f), grossura: mix(A.g, B.g, f), no: mix(A.no, B.no, f) * (W < 800 ? .7 : 1), alfa: mix(A.a, B.a, f), pesos: mix(A.pesos || 0, B.pesos || 0, f),
-      ang, entra: A.cai && !B.entra ? 1 - f * 2.5 : mix(A.entra || 0, B.entra || 0, f), cai: A.cai ? 1 : mix(A.cai || 0, B.cai || 0, f), corFica: '#d8304a', mx: rato.x, my: rato.y, forca: rato.f });
+    malha.desenhar({ t, de: A.forma, para: B.forma, f, linha: cor(A.linha, B.linha, f), corNo: cor(A.cor, B.cor, f), grossura: mix(A.g, B.g, f), no: mix(A.no, B.no, f) * (W < 800 ? .7 : 1), alfa: mix(A.a, B.a, f), sinais: mix(A.sinais || 0, B.sinais || 0, f), pesos: mix(A.pesos || 0, B.pesos || 0, f),
+      ang, entra: A.cai && !B.entra ? 1 - f * 2.5 : mix(A.entra || 0, B.entra || 0, f), cai: A.cai ? 1 : mix(A.cai || 0, B.cai || 0, f), mx: rato.x, my: rato.y, forca: rato.f });
     media += (dt - media) * .03; if (media > 24 && dens > .8 && agora > 3000) { dens = Math.max(.75, dens * .8); media = 16; malha.tamanho(W, H, dens); }
     requestAnimationFrame(quadro); raiz.classList.add('pronto');
   }
