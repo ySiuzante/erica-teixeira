@@ -1,7 +1,7 @@
 // Uma única malha de 30 x 30 nós. Ela é rede, tarrafa, planilha e mar: só muda a posição de cada nó.
 window.Malha = tela => {
   const N = 30, c = tela.getContext('2d'), X = new Float32Array(N * N), Y = new Float32Array(N * N), TAU = Math.PI * 2;
-  const area = { balanca: { x: 0, y: 0, w: 100, h: 100 }, colunas: { x: 0, y: 0, w: 100, h: 100 } }; let ang = 0;
+  const area = { balanca: { x: 0, y: 0, w: 100, h: 100 }, colunas: { x: 0, y: 0, w: 100, h: 100 }, atrio: { x: 0, y: 0 } }; let ang = 0;
   // Balança: dois pratos feitos de rede (nós 0 a 9 e 20 a 29) e a haste no meio.
   function eixo() { const a = area.balanca, R = Math.min(a.w * .34, a.h * .62), bag = Math.min(R * .62, a.w * .16), alt = Math.min(a.h * .56, R * 1.5), topo = a.y + Math.max(26, (a.h - alt * 1.62) / 2 + R * .12); return { cx: a.x + a.w / 2, topo, R, bag, alt, base: Math.min(a.y + a.h - 14, topo + alt * 1.55) }; }
   function templo() { const a = area.colunas, w = Math.min(a.w, a.h * 1.35), alt = Math.min(a.h * .62, w * .62), y = a.y + (a.h - alt) / 2 + w * .06; return { cx: a.x + a.w / 2, w, y, base: y + alt }; }
@@ -14,6 +14,8 @@ window.Malha = tela => {
     mar(i, j, t) { const v = j / (N - 1), u = i / (N - 1) - .5, h = Math.min(1, Math.max(W < 800 ? .72 : .66, hz / H)); P[0] = W / 2 + u * W * (1.05 + 2.4 * v); P[1] = H * h + H * (1.08 - h) * v * v + Math.sin(u * 26 + t * 1.1 + v * 8) * (3 + 15 * v) + Math.sin(u * 9 - t * .8 + v * 5) * (2 + 10 * v); },
     balanca(i, j, t) { const b = eixo(), v = j / (N - 1); if (i >= 10 && i < 20) { const u = (i - 14.5) / 4.5, larg = v < .9 ? b.R * .028 : b.R * (.028 + .36 * ((v - .9) / .1) ** 1.6); P[0] = b.cx + u * larg; P[1] = b.topo + (b.base - b.topo) * v; return; }
       const s = i < 10 ? -1 : 1, u = ((i % 10) / 9 - .5) * 2, ex = b.cx + s * Math.cos(ang) * b.R, ey = b.topo + s * Math.sin(ang) * b.R, bal = Math.sin(t * 1.3 + s) * 3 + ang * 26; if (v < .66) { const k = v / .66; P[0] = ex + u * b.bag * k + bal * k; P[1] = ey + b.alt * .62 * k; } else { const k = (v - .66) / .34; P[0] = ex + u * b.bag * Math.cos(k * 1.35) + bal; P[1] = ey + b.alt * .62 + Math.sin(k * 1.57) * b.bag * .5 * (1 - u * u * .45); } },
+    // Túnel em perspectiva que continua as linhas do prédio da foto.
+    atrio(i, j, t) { const a = area.atrio, u = i / (N - 1) * 4, l = Math.floor(u) % 4, k = u % 1, L = Math.max(W, H) * .95, px = l === 0 ? k * 2 - 1 : l === 1 ? 1 : l === 2 ? 1 - k * 2 : -1, py = l === 0 ? -1 : l === 1 ? k * 2 - 1 : l === 2 ? 1 : 1 - k * 2, z = j - (t * .55) % 1, e = 1.7 / (1 + Math.max(0, z) * .34); P[0] = a.x + px * L * e; P[1] = a.y + py * L * .8 * e; },
     colunas(i, j) { const c = templo(), g = Math.floor(i / 5), v = j / (N - 1), lc = c.w * .052, abre = v < .07 || v > .93 ? 1.35 : 1 - .1 * Math.sin(v * Math.PI) + .1 * v; P[0] = c.cx + (g - 2.5) * c.w * .172 + ((i % 5) - 2) / 2 * lc * abre; P[1] = c.y + (c.base - c.y) * v; },
     roda(i, j, t) { const v = j / (N - 1), a = i / (N - 1) * TAU + v * .6 + t * .02, r = Math.hypot(W, H) * (.17 + .4 * v); P[0] = W / 2 + Math.cos(a) * r; P[1] = H * .52 + Math.sin(a) * r; }
   };
@@ -42,7 +44,7 @@ window.Malha = tela => {
   }
   return {
     tamanho(w, h, d) { W = w; H = h; tela.width = w * d; tela.height = h * d; c.setTransform(d, 0, 0, d, 0, 0); },
-    foto(f) { foto = f; }, horizonte(y) { hz = y; }, area(n, a) { area[n] = a; },
+    foto(f) { foto = f; }, horizonte(y) { hz = y; }, area(n, a) { area[n] = a; }, templo,
     desenhar(E) {
       c.clearRect(0, 0, W, H); ang = E.ang; const peso = f => E.de === f && E.para === f ? 1 : E.de === f ? lim(1 - E.f * 1.8) : E.para === f ? lim(E.f * 1.8 - .8) : 0, wb = peso('balanca'), wc = peso('colunas');
       for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
